@@ -3,10 +3,13 @@ SECTION = "bootloaders"
 LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/GPL-2.0-only;md5=801f80980d171dd6425610833a22dbe6"
 
+# Configurable list of supported machines
+QORIQ_SECUREBOOT_SUPPORTED_MACHINES ??= "ls1012afrwy ls1012ardb ls1021atwr ls1028ardb ls1043ardb ls1046afrwy ls1046ardb ls1088ardb ls1088ardb-pb ls2088ardb lx2160ardb-rev2 lx2162aqds"
+
 python __anonymous () {
-    board="ls1012afrwy ls1012ardb ls1021atwr ls1028ardb ls1043ardb ls1046afrwy ls1046ardb ls1088ardb ls1088ardb-pb ls2088ardb lx2160ardb-rev2 lx2162aqds"
+    board = d.getVar("QORIQ_SECUREBOOT_SUPPORTED_MACHINES")
     m = d.getVar("MACHINE")
-    if m not in board:
+    if m not in board.split():
         raise bb.parse.SkipRecipe("This platform not exit secure-boot manifest")
 }
 
